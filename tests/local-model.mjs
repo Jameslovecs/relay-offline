@@ -61,6 +61,10 @@ try {
   await expect(
     page.getByRole("button", { name: "Stop generating", exact: true }),
   ).toBeHidden({ timeout: 120000 });
+  // Streaming articles intentionally have no message tools until committed.
+  await expect(page.locator(".message.assistant .message-tools")).toHaveCount(1, {
+    timeout: 120000,
+  });
   let reply = await page
     .locator(".message.assistant .prose")
     .last()
@@ -93,7 +97,9 @@ try {
   await expect(
     page.getByRole("button", { name: "Stop generating", exact: true }),
   ).toBeHidden({ timeout: 120000 });
-  await expect(page.locator(".message.assistant")).toHaveCount(2);
+  await expect(page.locator(".message.assistant .message-tools")).toHaveCount(2, {
+    timeout: 120000,
+  });
   reply = await page.locator(".message.assistant .prose").last().innerText();
   expect(reply.length).toBeGreaterThan(30);
   console.log("REAL OFFLINE RESPONSE AFTER RELOAD:", reply.slice(0, 1000));
