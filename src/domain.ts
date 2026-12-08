@@ -147,7 +147,7 @@ export function handoff(
 export function localMessages(p: Project, lens: Lens) {
   const instructions = {
     explore:
-      "Suggest three specific directions, then ask one useful follow-up question.",
+      "Explore useful possibilities. For an open-ended idea, suggest concrete directions and a useful next step.",
     challenge:
       "Identify the weakest assumption, a counterargument, and one cheap way to test it.",
     plan: "Suggest a small concrete experiment with steps and a clear success measure.",
@@ -165,7 +165,7 @@ export function localMessages(p: Project, lens: Lens) {
   return [
     {
       role: "system" as const,
-      content: `You are Relay, a concise brainstorming partner. Reply in English. Be concrete and honest. Do not invent research. ${instructions[lens]}\nProject memory:\n${memoryText(p.memory).slice(0, 2200)}`,
+      content: `You are Relay, a concise brainstorming partner. Reply in English. Answer the latest request directly, respecting its requested number of items, format, and constraints. Be concrete and honest. Do not invent research. Use this thinking lens only when it fits the request: ${instructions[lens]}\nProject memory:\n${memoryText(p.memory).slice(0, 2200)}`,
     },
     ...selected,
   ];
